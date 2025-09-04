@@ -1,0 +1,238 @@
+body,
+html,
+#root {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* Container principal */
+.app-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* Título */
+h1 {
+    font-size: 2.8rem;
+    color: #ff4c4c;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+}
+
+/* Formulário de busca */
+.search-form {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+    gap: 1rem;
+}
+
+.search-input {
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 30px;
+    width: 320px;
+    font-size: 1rem;
+    text-align: center;
+    outline: none;
+    background: #222;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.search-input:focus {
+    border: 2px solid #ff4c4c;
+}
+
+/* Botões */
+.search-button,
+.favorites-button {
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 30px;
+    background: #ff4c4c;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.search-button:hover,
+.favorites-button:hover {
+    background: #ff1a1a;
+    transform: scale(1.05);
+}
+
+/* Lista de filmes */
+.listaDeFilmes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+    justify-items: center;
+    padding-top: 1rem;
+}
+
+/* Cards */
+.card-filme {
+    background: #222;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+.card-filme:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+}
+
+.card-filme img {
+    width: 100%;
+    height: auto;
+    border-bottom: 2px solid #ff4c4c;
+    transition: transform 0.3s ease;
+}
+
+.card-filme:hover img {
+    transform: scale(1.05);
+}
+
+.poster-placeholder {
+    width: 100%;
+    height: 330px;
+    background: #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #bbb;
+    font-size: 1rem;
+}
+
+/* Info do card */
+.card-info {
+    padding: 1rem;
+}
+
+.card-info h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.card-info p {
+    margin: 0;
+    color: #bbb;
+    font-size: 0.9rem;
+}
+
+/* Tela de detalhes */
+.container-details {
+    max-width: 900px;
+    margin: 2rem auto;
+    text-align: left;
+    background: #1f1f2e;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+}
+
+.back-button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 30px;
+    background: #ff4c4c;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+    margin-bottom: 2rem;
+}
+
+.back-button:hover {
+    background: #ff1a1a;
+    transform: scale(1.05);
+}
+
+/* Card de detalhes */
+.filme-detalhes-card {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.detalhes-poster {
+    width: 300px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+}
+
+.filme-info {
+    flex: 1;
+    color: #eee;
+}
+
+.filme-info h1 {
+    margin-top: 0;
+    font-size: 2rem;
+    color: #ff4c4c;
+}
+
+.filme-info p {
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* Paginação */
+.pagination {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.pagination button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 20px;
+    background: #333;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pagination button:hover {
+    background: #ff4c4c;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .filme-detalhes-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .detalhes-poster {
+        width: 100%;
+        max-width: 250px;
+    }
+}
